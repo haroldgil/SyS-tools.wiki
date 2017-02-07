@@ -1,1 +1,1 @@
-Text
+![Image of historical trend line](https://github.com/haroldgil/SyS-tools/blob/master/images/historical-trend-line.PNG)
