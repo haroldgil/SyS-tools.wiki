@@ -17,7 +17,7 @@ We will make use of four modularized R scripts with specific tasks. These script
 * 3 - Define syndrome definitions.R
 * 4 - Apply syndrome definitions.R
 
-The script [1 - Download necessary packages.R](https://github.com/haroldgil/SyS-tools/blob/master/data/1%20-%20Download%20necessary%20packages.R)
+The script [1 - Download necessary packages.R](https://github.com/haroldgil/SyS-tools/blob/master/data/1%20-%20Download%20necessary%20packages.R) simply installs some necessary packages if you already don't have them installed.
 
     ## Download and install necessary packages if you don't already have them----
 
@@ -34,9 +34,7 @@ The script [1 - Download necessary packages.R](https://github.com/haroldgil/SyS-
     require(devtools)
     if("rCharts" %in% rownames(installed.packages()) == FALSE) {install_github('ramnathv/rCharts')};
 
-Next paragraph
-
-The script [2 - Load and alter simulated dataset.R](https://github.com/haroldgil/SyS-tools/blob/master/data/2%20-%20Load%20and%20alter%20simulated%20dataset.R)
+The script [2 - Load and alter simulated dataset.R](https://github.com/haroldgil/SyS-tools/blob/master/data/2%20-%20Load%20and%20alter%20simulated%20dataset.R) loads a package and simulated data set that resulted from a collaboration between staff at the Idaho Department of Health Welfare and researchers at the University of Washington. The package is called dqMonitoring and the data set we will work with is almost identical to the *line_lists* data frame that comes with the package, albeit a change in the data feed source names.
 
     ## Load simulated dataset and change facility names----
 
@@ -61,9 +59,7 @@ The script [2 - Load and alter simulated dataset.R](https://github.com/haroldgil
     # Delete unnecessary objects
     remove("fac_cross_table", "line_lists", "unique_fac")
 
-Next paragraph
-
-The script [3 - Define syndrome definitions.R](https://github.com/haroldgil/SyS-tools/blob/master/data/3%20-%20Define%20syndrome%20definitions.R)
+The script [3 - Define syndrome definitions.R](https://github.com/haroldgil/SyS-tools/blob/master/data/3%20-%20Define%20syndrome%20definitions.R) contains three simple and custom syndrome definitions for the syndromes Influenza-like illness (ILI), gastrointestinal (GI), and respiratory (RESP).The ILI syndrome definition makes use the information in the chief complaint and diagnosis code fields, while the GI and RESP syndrome definitions only use the information in the chief complaint field. The presence of a string is detected using the function grepl() which returns a boolean TRUE or FALSE value. The function as.integer() is used to convert the boolean values TRUE or FALSE to 1 or 0, respectively.
 
     ## Define syndrome definitions----
 
@@ -104,9 +100,7 @@ The script [3 - Define syndrome definitions.R](https://github.com/haroldgil/SyS-
       return(result_dataframe)
     }
 
-Next paragraph
-
-The script [4 - Apply syndrome definitions.R](https://github.com/haroldgil/SyS-tools/blob/master/data/4%20-%20Apply%20syndrome%20definitions.R)
+The script [4 - Apply syndrome definitions.R](https://github.com/haroldgil/SyS-tools/blob/master/data/4%20-%20Apply%20syndrome%20definitions.R) defines a function that will take a data frame with chief complaint and/or diagnosis code fields, creates fields indicating whether each of the syndromes in the previous scripts were detected, and another field which lists the syndrome names separated by commas. 
 
     ## Apply the syndrome definitions----  
 
@@ -130,6 +124,6 @@ The script [4 - Apply syndrome definitions.R](https://github.com/haroldgil/SyS-t
                               )
                           )
 
-Next paragraph
+After running these four scripts in order, you will end up with a data frame named df_syn_ind with the syndrome indicator fields Syndrome.*syndrome_name* and a data frame named df_syn_bin which expands on df_syn_ind by adding a Syndromes field listing the syndromes associated with the patient visit record (i.e. "ILI,RESP").
 
 
