@@ -1,1 +1,1 @@
-![Image of map](https://github.com/haroldgil/SyS-tools/blob/master/images/maps.PNG)
+![Image of map](https://github.com/haroldgil/SyS-tools/raw/master/images/maps.PNG)
