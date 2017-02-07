@@ -1,1 +1,1 @@
-![Image of heatmap](https://github.com/haroldgil/SyS-tools/blob/master/images/heatmap.PNG)
+![Image of heatmap](https://github.com/haroldgil/SyS-tools/raw/master/images/heatmap.PNG)
