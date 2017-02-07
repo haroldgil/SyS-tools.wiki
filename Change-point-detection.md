@@ -1,1 +1,1 @@
-![Image of change point detection plot](https://github.com/haroldgil/SyS-tools/blob/master/images/change-point-detection.PNG)
+![Image of change point detection plot](https://github.com/haroldgil/SyS-tools/raw/master/images/change-point-detection.PNG)
